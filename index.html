@@ -1,811 +1,497 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios de Español</title>
-    <style>
-        :root {
-            --primary-color: #7cb342;
-            --primary-hover: #689f38;
-            --bg-color: #f4f7f6;
-            --text-color: #333;
-            --card-bg: #ffffff;
-            --border-color: #ddd;
-            --correct-color: #4caf50;
-            --incorrect-color: #f44336;
-        }
+<meta charset="UTF-8">
+<title>Расписание дня — Испанский стиль</title>
+<style>
+  :root {
+    --terracotta: #C65D3A;
+    --deep-red: #8B2635;
+    --gold: #D4A574;
+    --cream: #F5E6D3;
+    --dark: #2B1810;
+    --olive: #6B5D3F;
+  }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .container {
-            background-color: var(--card-bg);
-            max-width: 900px;
-            width: 100%;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(212, 165, 116, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(198, 93, 58, 0.12) 0%, transparent 50%),
+      linear-gradient(135deg, #F5E6D3 0%, #E8D5B7 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: var(--dark);
+  }
 
-        h2 {
-            color: var(--primary-color);
-            font-size: 1.4em;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #e8f5e9;
-            padding-bottom: 5px;
-        }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
 
-        h3 {
-            font-size: 1.1em;
-            margin-top: 30px;
-            margin-bottom: 15px;
-        }
+  .header {
+    text-align: center;
+    padding: 30px 20px 50px;
+    position: relative;
+  }
 
-        .instruction {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 15px;
-            font-style: italic;
-        }
+  .header::before,
+  .header::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--terracotta), var(--gold), transparent);
+    margin: 20px auto;
+    max-width: 600px;
+  }
 
-        /* Matching Exercises Layout */
-        .match-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 600px;
-        }
+  .header h1 {
+    font-size: 3em;
+    color: var(--deep-red);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: normal;
+    font-style: italic;
+    text-shadow: 1px 1px 0 var(--gold);
+  }
 
-        .match-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
+  .header .subtitle {
+    font-size: 1.1em;
+    color: var(--olive);
+    letter-spacing: 8px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
 
-        .match-item {
-            flex: 1;
-            background-color: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            text-align: center;
-            font-weight: 500;
-        }
+  .ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+    color: var(--terracotta);
+    font-size: 1.5em;
+  }
 
-        select {
-            flex: 1;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background-color: white;
-            font-size: 1em;
-            cursor: pointer;
-            outline: none;
-            transition: border-color 0.2s;
-        }
+  .ornament .line {
+    height: 1px;
+    width: 80px;
+    background: var(--terracotta);
+  }
 
-        select:focus {
-            border-color: var(--primary-color);
-        }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+  }
 
-        /* Images exercise */
-        .images-grid {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: space-between;
-        }
+  .card {
+    background: var(--cream);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 4px 20px rgba(43, 24, 16, 0.15),
+      inset 0 0 0 1px rgba(212, 165, 116, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
 
-        .image-card {
-            flex: 1;
-            min-width: 150px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 10px 30px rgba(43, 24, 16, 0.25),
+      inset 0 0 0 1px rgba(212, 165, 116, 0.5);
+  }
 
-        .fake-image {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3em;
-            border: 2px solid #b0bec5;
-        }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid rgba(198, 93, 58, 0.3);
+    pointer-events: none;
+    border-radius: 2px;
+  }
 
-        .image-card select {
-            width: 100%;
-        }
+  .card-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(180deg, var(--cream) 0%, #E8D5B7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
 
-        /* Buttons */
-        .btn-group {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-        }
+  .card-image svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
 
-        button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            font-weight: bold;
-        }
+  .card-body {
+    padding: 25px 25px 30px;
+    position: relative;
+  }
 
-        .btn-check {
-            background-color: var(--primary-color);
-            color: white;
-        }
+  .card-time {
+    font-size: 0.85em;
+    letter-spacing: 4px;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
 
-        .btn-check:hover {
-            background-color: var(--primary-hover);
-        }
+  .card-title {
+    font-size: 1.6em;
+    color: var(--deep-red);
+    font-style: italic;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gold);
+  }
 
-        .btn-reset {
-            background-color: #e0e0e0;
-            color: #333;
-        }
+  .task-content {
+    color: var(--dark);
+    line-height: 1.7;
+    font-size: 1em;
+  }
 
-        .btn-reset:hover {
-            background-color: #d5d5d5;
-        }
+  .task-content p {
+    margin-bottom: 10px;
+  }
 
-        /* Dialogue */
-        .dialogue-box {
-            background-color: #fafafa;
-            border-left: 4px solid var(--primary-color);
-            padding: 20px;
-            border-radius: 0 8px 8px 0;
-            margin-top: 15px;
-            line-height: 1.6;
-        }
+  .task-content ul {
+    list-style: none;
+    padding-left: 0;
+  }
 
-        .audio-player {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background-color: #dcedc8;
-            padding: 10px 20px;
-            border-radius: 30px;
-            color: #333;
-            font-size: 0.9em;
-            margin-bottom: 15px;
-        }
+  .task-content ul li {
+    padding: 6px 0 6px 25px;
+    position: relative;
+  }
 
-        /* Validation Colors */
-        .correct {
-            border-color: var(--correct-color) !important;
-            background-color: #e8f5e9;
-        }
+  .task-content ul li::before {
+    content: "❧";
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 1.2em;
+  }
 
-        .incorrect {
-            border-color: var(--incorrect-color) !important;
-            background-color: #ffebee;
-        }
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 30px;
+    color: var(--olive);
+    font-style: italic;
+    letter-spacing: 2px;
+  }
 
-        /* Bonus Section */
-        .bonus-section {
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 3px dashed var(--border-color);
-        }
-        
-        .bonus-block {
-            margin-bottom: 25px;
-        }
-        
-        .bonus-block h4 {
-            margin-bottom: 10px;
-            color: #555;
-        }
+  .corner-ornament {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    color: var(--terracotta);
+    opacity: 0.6;
+  }
 
-        .bonus-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            background: #fdfdfd;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #eee;
-        }
-
-        .speech-bubble {
-            background: #f1f8e9;
-            border: 1px solid #c5e1a5;
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 20px;
-            font-size: 0.95em;
-            max-width: 400px;
-        }
-    </style>
+  .corner-ornament.tl { top: 15px; left: 15px; }
+  .corner-ornament.tr { top: 15px; right: 15px; transform: scaleX(-1); }
+  .corner-ornament.bl { bottom: 15px; left: 15px; transform: scaleY(-1); }
+  .corner-ornament.br { bottom: 15px; right: 15px; transform: scale(-1, -1); }
+</style>
 </head>
 <body>
 
 <div class="container">
-    <div class="speech-bubble">
-        <strong>¡Hola, soy Jorge!</strong> ¿También estudias español? ¿Me ayudas con la traducción?
+
+  <div class="header">
+    <h1>Un Día</h1>
+    <div class="ornament">
+      <span class="line"></span>
+      <span>✦</span>
+      <span class="line"></span>
+    </div>
+    <div class="subtitle">Расписание дня</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- РАННЕЕ УТРО -->
+    <div class="card">
+      <div class="card-image">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dawn" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F5C89C"/>
+              <stop offset="50%" stop-color="#E8A87C"/>
+              <stop offset="100%" stop-color="#C65D3A"/>
+            </linearGradient>
+            <radialGradient id="sunrise" cx="50%" cy="75%" r="40%">
+              <stop offset="0%" stop-color="#FFE4B5" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#FFE4B5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="200" fill="url(#dawn)"/>
+          <circle cx="150" cy="150" r="80" fill="url(#sunrise)"/>
+          <circle cx="150" cy="150" r="28" fill="#FFD89C"/>
+          <!-- Холмы -->
+          <path d="M0,160 Q75,130 150,150 T300,145 L300,200 L0,200 Z" fill="#6B3A2E" opacity="0.7"/>
+          <path d="M0,175 Q100,155 200,170 T300,165 L300,200 L0,200 Z" fill="#4A2418" opacity="0.9"/>
+          <!-- Лучи -->
+          <g stroke="#FFE4B5" stroke-width="1" opacity="0.5">
+            <line x1="150" y1="150" x2="80" y2="80"/>
+            <line x1="150" y1="150" x2="220" y2="80"/>
+            <line x1="150" y1="150" x2="50" y2="120"/>
+            <line x1="150" y1="150" x2="250" y2="120"/>
+          </g>
+          <!-- Птицы -->
+          <path d="M60,60 q5,-5 10,0 q5,-5 10,0" stroke="#4A2418" stroke-width="1.5" fill="none"/>
+          <path d="M200,50 q4,-4 8,0 q4,-4 8,0" stroke="#4A2418" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <svg class="corner-ornament tl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament tr" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament bl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament br" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <div class="card-time">06:00 — 09:00</div>
+        <h2 class="card-title">Раннее утро</h2>
+        <div class="task-content">
+          <!-- ВАШ КОНТЕНТ -->
+          <p>Здесь ваш текст для утренних заданий.</p>
+          <ul>
+            <li>Пункт первый</li>
+            <li>Пункт второй</li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-    <!-- EXERCISE 1: Vocabulary -->
-    <h2>Ayuda a Jorge a entender las nuevas palabras</h2>
-    <div class="match-grid" id="ex1">
-        <div class="match-row">
-            <div class="match-item">corrida</div>
-            <select data-correct="бег от быков">
-                <option value="">-</option>
-                <option value="перерыв на обед">перерыв на обед</option>
-                <option value="бег от быков">бег от быков</option>
-                <option value="отец">отец</option>
-                <option value="друг">друг</option>
-                <option value="самец">самец</option>
-                <option value="шляпа">шляпа</option>
-                <option value="девушка">девушка</option>
-            </select>
+    <!-- ДЕНЬ -->
+    <div class="card">
+      <div class="card-image">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="day" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#87CEEB"/>
+              <stop offset="100%" stop-color="#E0C080"/>
+            </linearGradient>
+            <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF4C2"/>
+              <stop offset="60%" stop-color="#FFD700"/>
+              <stop offset="100%" stop-color="#FFA500" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="200" fill="url(#day)"/>
+          <!-- Солнце -->
+          <circle cx="150" cy="70" r="60" fill="url(#sun)" opacity="0.6"/>
+          <circle cx="150" cy="70" r="25" fill="#FFEB99"/>
+          <!-- Лучи -->
+          <g stroke="#FFD700" stroke-width="2" opacity="0.7">
+            <line x1="150" y1="20" x2="150" y2="5"/>
+            <line x1="150" y1="120" x2="150" y2="135"/>
+            <line x1="100" y1="70" x2="85" y2="70"/>
+            <line x1="200" y1="70" x2="215" y2="70"/>
+            <line x1="115" y1="35" x2="105" y2="25"/>
+            <line x1="185" y1="35" x2="195" y2="25"/>
+            <line x1="115" y1="105" x2="105" y2="115"/>
+            <line x1="185" y1="105" x2="195" y2="115"/>
+          </g>
+          <!-- Облака -->
+          <ellipse cx="60" cy="50" rx="25" ry="10" fill="#FFFFFF" opacity="0.8"/>
+          <ellipse cx="240" cy="90" rx="30" ry="12" fill="#FFFFFF" opacity="0.7"/>
+          <!-- Испанская аркада -->
+          <rect x="0" y="160" width="300" height="40" fill="#C65D3A"/>
+          <path d="M30,160 Q30,140 50,140 Q70,140 70,160 Z" fill="#8B2635"/>
+          <path d="M130,160 Q130,140 150,140 Q170,140 170,160 Z" fill="#8B2635"/>
+          <path d="M230,160 Q230,140 250,140 Q270,140 270,160 Z" fill="#8B2635"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <svg class="corner-ornament tl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament tr" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament bl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament br" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <div class="card-time">10:00 — 17:00</div>
+        <h2 class="card-title">День</h2>
+        <div class="task-content">
+          <!-- ВАШ КОНТЕНТ -->
+          <p>Здесь ваш текст для дневных заданий.</p>
+          <ul>
+            <li>Пункт первый</li>
+            <li>Пункт второй</li>
+          </ul>
         </div>
-        <div class="match-row">
-            <div class="match-item">chica</div>
-            <select data-correct="девушка">
-                <option value="">-</option>
-                <option value="перерыв на обед">перерыв на обед</option>
-                <option value="бег от быков">бег от быков</option>
-                <option value="отец">отец</option>
-                <option value="друг">друг</option>
-                <option value="самец">самец</option>
-                <option value="шляпа">шляпа</option>
-                <option value="девушка">девушка</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">sombrero</div>
-            <select data-correct="шляпа">
-                <option value="">-</option>
-                <option value="перерыв на обед">перерыв на обед</option>
-                <option value="бег от быков">бег от быков</option>
-                <option value="отец">отец</option>
-                <option value="друг">друг</option>
-                <option value="самец">самец</option>
-                <option value="шляпа">шляпа</option>
-                <option value="девушка">девушка</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">amigo</div>
-            <select data-correct="друг">
-                <option value="">-</option>
-                <option value="перерыв на обед">перерыв на обед</option>
-                <option value="бег от быков">бег от быков</option>
-                <option value="отец">отец</option>
-                <option value="друг">друг</option>
-                <option value="самец">самец</option>
-                <option value="шляпа">шляпа</option>
-                <option value="девушка">девушка</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">siesta</div>
-            <select data-correct="перерыв на обед">
-                <option value="">-</option>
-                <option value="перерыв на обед">перерыв на обед</option>
-                <option value="бег от быков">бег от быков</option>
-                <option value="отец">отец</option>
-                <option value="друг">друг</option>
-                <option value="самец">самец</option>
-                <option value="шляпа">шляпа</option>
-                <option value="девушка">девушка</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">padre</div>
-            <select data-correct="отец">
-                <option value="">-</option>
-                <option value="перерыв на обед">перерыв на обед</option>
-                <option value="бег от быков">бег от быков</option>
-                <option value="отец">отец</option>
-                <option value="друг">друг</option>
-                <option value="самец">самец</option>
-                <option value="шляпа">шляпа</option>
-                <option value="девушка">девушка</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">macho</div>
-            <select data-correct="самец">
-                <option value="">-</option>
-                <option value="перерыв на обед">перерыв на обед</option>
-                <option value="бег от быков">бег от быков</option>
-                <option value="отец">отец</option>
-                <option value="друг">друг</option>
-                <option value="самец">самец</option>
-                <option value="шляпа">шляпа</option>
-                <option value="девушка">девушка</option>
-            </select>
-        </div>
-    </div>
-    <div class="btn-group">
-        <button class="btn-check" onclick="checkAnswers('ex1')">Comprobar</button>
-        <button class="btn-reset" onclick="resetAnswers('ex1')">Reiniciar</button>
+      </div>
     </div>
 
-    <!-- EXERCISE 2: Images & Greetings -->
-    <h2>¿Cómo presentarse y despedirse?</h2>
-    <h3>Empareja las expresiones con las imágenes:</h3>
-    <div class="images-grid" id="ex2">
-        <div class="image-card">
-            <div class="fake-image">🌅</div>
-            <div style="font-weight:bold;">5:00-11:00</div>
-            <select data-correct="¡Buenos días!">
-                <option value="">-</option>
-                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
-                <option value="¡Adiós!">¡Adiós!</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="¡Buenas noches!">¡Buenas noches!</option>
-            </select>
+    <!-- НОЧЬ -->
+    <div class="card">
+      <div class="card-image">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="night" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1A1A3E"/>
+              <stop offset="100%" stop-color="#2B1810"/>
+            </linearGradient>
+            <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF8DC"/>
+              <stop offset="100%" stop-color="#D4A574"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="200" fill="url(#night)"/>
+          <!-- Звёзды -->
+          <g fill="#FFF8DC">
+            <circle cx="40" cy="30" r="1.2"/>
+            <circle cx="80" cy="60" r="0.8"/>
+            <circle cx="120" cy="25" r="1"/>
+            <circle cx="180" cy="40" r="0.9"/>
+            <circle cx="230" cy="55" r="1.3"/>
+            <circle cx="270" cy="30" r="0.8"/>
+            <circle cx="60" cy="90" r="0.7"/>
+            <circle cx="250" cy="100" r="1"/>
+            <circle cx="150" cy="80" r="0.8"/>
+          </g>
+          <!-- Луна -->
+          <circle cx="220" cy="60" r="35" fill="url(#moon)" opacity="0.3"/>
+          <circle cx="220" cy="60" r="22" fill="#FFF8DC"/>
+          <circle cx="215" cy="55" r="3" fill="#D4A574" opacity="0.5"/>
+          <circle cx="228" cy="65" r="2" fill="#D4A574" opacity="0.5"/>
+          <!-- Силуэт города -->
+          <path d="M0,170 L0,200 L300,200 L300,170
+                   L280,170 L280,150 L260,150 L260,165
+                   L240,165 L240,140 L220,140 L220,160
+                   L200,160 L200,130 L185,130 L185,155
+                   L165,155 L165,145 L150,145 L150,160
+                   L130,160 L130,135 L115,135 L115,155
+                   L95,155 L95,145 L80,145 L80,165
+                   L60,165 L60,150 L40,150 L40,170 Z"
+                fill="#0A0A1F"/>
+          <!-- Окна -->
+          <g fill="#FFD89C" opacity="0.8">
+            <rect x="45" y="155" width="3" height="5"/>
+            <rect x="85" y="150" width="3" height="5"/>
+            <rect x="120" y="140" width="3" height="5"/>
+            <rect x="155" y="150" width="3" height="5"/>
+            <rect x="190" y="135" width="3" height="5"/>
+            <rect x="225" y="145" width="3" height="5"/>
+            <rect x="265" y="155" width="3" height="5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="card-body">
+        <svg class="corner-ornament tl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament tr" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament bl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament br" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <div class="card-time">20:00 — 23:00</div>
+        <h2 class="card-title">Ночь</h2>
+        <div class="task-content">
+          <!-- ВАШ КОНТЕНТ -->
+          <p>Здесь ваш текст для вечерних заданий.</p>
+          <ul>
+            <li>Пункт первый</li>
+            <li>Пункт второй</li>
+          </ul>
         </div>
-        <div class="image-card">
-            <div class="fake-image">☀️</div>
-            <div style="font-weight:bold;">11:01-18:00</div>
-            <select data-correct="¡Buenas tardes!">
-                <option value="">-</option>
-                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
-                <option value="¡Adiós!">¡Adiós!</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="¡Buenas noches!">¡Buenas noches!</option>
-            </select>
-        </div>
-        <div class="image-card">
-            <div class="fake-image">🌇</div>
-            <div style="font-weight:bold;">18:01-22:00</div>
-            <select data-correct="¡Buenas noches!">
-                <option value="">-</option>
-                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
-                <option value="¡Adiós!">¡Adiós!</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="¡Buenas noches!">¡Buenas noches!</option>
-            </select>
-        </div>
-        <div class="image-card">
-            <div class="fake-image">🚂🏃</div>
-            <div style="font-weight:bold;">Leaving</div>
-            <select data-correct="¡Adiós!">
-                <option value="">-</option>
-                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
-                <option value="¡Adiós!">¡Adiós!</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="¡Buenas noches!">¡Buenas noches!</option>
-            </select>
-        </div>
-    </div>
-    <div class="btn-group">
-        <button class="btn-check" onclick="checkAnswers('ex2')">Comprobar</button>
-        <button class="btn-reset" onclick="resetAnswers('ex2')">Reiniciar</button>
-    </div>
-
-    <!-- EXERCISE 3: Phrases Translation -->
-    <h2 style="margin-top: 40px;">Lee las expresiones y adivina qué significan</h2>
-    <div class="match-grid" id="ex3">
-        <div class="match-row">
-            <div class="match-item">Soy de Madrid.</div>
-            <select data-correct="Я из Мадрида.">
-                <option value="">-</option>
-                <option value="Привет!">Привет!</option>
-                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
-                <option value="Я из Мадрида.">Я из Мадрида.</option>
-                <option value="Как твои дела?">Как твои дела?</option>
-                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">Encantado.</div>
-            <select data-correct="Приятно познакомиться.">
-                <option value="">-</option>
-                <option value="Привет!">Привет!</option>
-                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
-                <option value="Я из Мадрида.">Я из Мадрида.</option>
-                <option value="Как твои дела?">Как твои дела?</option>
-                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">Me llamo Enrique.</div>
-            <select data-correct="Меня зовут Энрике.">
-                <option value="">-</option>
-                <option value="Привет!">Привет!</option>
-                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
-                <option value="Я из Мадрида.">Я из Мадрида.</option>
-                <option value="Как твои дела?">Как твои дела?</option>
-                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">¡Hola!</div>
-            <select data-correct="Привет!">
-                <option value="">-</option>
-                <option value="Привет!">Привет!</option>
-                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
-                <option value="Я из Мадрида.">Я из Мадрида.</option>
-                <option value="Как твои дела?">Как твои дела?</option>
-                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">¿Cómo estás?</div>
-            <select data-correct="Как твои дела?">
-                <option value="">-</option>
-                <option value="Привет!">Привет!</option>
-                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
-                <option value="Я из Мадрида.">Я из Мадрида.</option>
-                <option value="Как твои дела?">Как твои дела?</option>
-                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
-            </select>
-        </div>
-    </div>
-    <div class="btn-group">
-        <button class="btn-check" onclick="checkAnswers('ex3')">Comprobar</button>
-        <button class="btn-reset" onclick="resetAnswers('ex3')">Reiniciar</button>
+      </div>
     </div>
 
-    <!-- EXERCISE 4: Dialogue Match -->
-    <h3>Ahora, sabiendo el significado de las expresiones, empareja las réplicas:</h3>
-    <div class="match-grid" id="ex4">
-        <div class="match-row">
-            <div class="match-item">¡Hola!</div>
-            <select data-correct="¡Buenos días!">
-                <option value="">-</option>
-                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="Estoy bien.">Estoy bien.</option>
-                <option value="Soy de Madrid.">Soy de Madrid.</option>
-                <option value="Encantada.">Encantada.</option>
-            </select>
+    <!-- ПРОЩАНИЕ -->
+    <div class="card">
+      <div class="card-image">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="farewell" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#E8A87C"/>
+              <stop offset="100%" stop-color="#C65D3A"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="200" fill="url(#farewell)"/>
+          <!-- Солнце на закате -->
+          <circle cx="250" cy="120" r="30" fill="#FFD89C" opacity="0.8"/>
+          <!-- Рельсы -->
+          <line x1="0" y1="180" x2="300" y2="180" stroke="#2B1810" stroke-width="2"/>
+          <line x1="0" y1="185" x2="300" y2="185" stroke="#2B1810" stroke-width="2"/>
+          <g stroke="#2B1810" stroke-width="1">
+            <line x1="20" y1="180" x2="20" y2="185"/>
+            <line x1="50" y1="180" x2="50" y2="185"/>
+            <line x1="80" y1="180" x2="80" y2="185"/>
+            <line x1="110" y1="180" x2="110" y2="185"/>
+            <line x1="140" y1="180" x2="140" y2="185"/>
+            <line x1="170" y1="180" x2="170" y2="185"/>
+            <line x1="200" y1="180" x2="200" y2="185"/>
+            <line x1="230" y1="180" x2="230" y2="185"/>
+            <line x1="260" y1="180" x2="260" y2="185"/>
+          </g>
+          <!-- Поезд -->
+          <rect x="30" y="120" width="180" height="60" fill="#8B2635" rx="3"/>
+          <rect x="30" y="115" width="180" height="10" fill="#6B1A25"/>
+          <!-- Окна поезда -->
+          <rect x="45" y="135" width="25" height="25" fill="#FFD89C" opacity="0.9"/>
+          <rect x="80" y="135" width="25" height="25" fill="#FFD89C" opacity="0.9"/>
+          <rect x="115" y="135" width="25" height="25" fill="#FFD89C" opacity="0.9"/>
+          <rect x="150" y="135" width="25" height="25" fill="#FFD89C" opacity="0.9"/>
+          <!-- Колёса -->
+          <circle cx="60" cy="180" r="8" fill="#2B1810"/>
+          <circle cx="60" cy="180" r="3" fill="#6B5D3F"/>
+          <circle cx="180" cy="180" r="8" fill="#2B1810"/>
+          <circle cx="180" cy="180" r="3" fill="#6B5D3F"/>
+          <!-- Человек в окне, машет рукой -->
+          <g transform="translate(52, 138)">
+            <!-- Голова -->
+            <circle cx="6" cy="5" r="4" fill="#D4A574"/>
+            <!-- Тело -->
+            <rect x="3" y="9" width="6" height="10" fill="#2B1810"/>
+            <!-- Машущая рука -->
+            <path d="M9,11 Q15,5 18,0" stroke="#D4A574" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Ладонь -->
+            <circle cx="18" cy="0" r="1.5" fill="#D4A574"/>
+          </g>
+          <!-- Дым -->
+          <circle cx="25" cy="105" r="6" fill="#FFFFFF" opacity="0.6"/>
+          <circle cx="15" cy="95" r="8" fill="#FFFFFF" opacity="0.5"/>
+          <circle cx="5" cy="85" r="10" fill="#FFFFFF" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <svg class="corner-ornament tl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament tr" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament bl" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <svg class="corner-ornament br" viewBox="0 0 30 30"><path d="M0,0 L15,0 Q8,8 0,15 Z" fill="currentColor"/></svg>
+        <div class="card-time">Прощание</div>
+        <h2 class="card-title">Adiós</h2>
+        <div class="task-content">
+          <!-- ВАШ КОНТЕНТ -->
+          <p>Здесь ваш текст для прощания.</p>
+          <ul>
+            <li>Пункт первый</li>
+            <li>Пункт второй</li>
+          </ul>
         </div>
-        <div class="match-row">
-            <div class="match-item">¿Cómo te llamas?</div>
-            <select data-correct="Me llamo Enrique.">
-                <option value="">-</option>
-                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="Estoy bien.">Estoy bien.</option>
-                <option value="Soy de Madrid.">Soy de Madrid.</option>
-                <option value="Encantada.">Encantada.</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">Encantado.</div>
-            <select data-correct="Encantada.">
-                <option value="">-</option>
-                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="Estoy bien.">Estoy bien.</option>
-                <option value="Soy de Madrid.">Soy de Madrid.</option>
-                <option value="Encantada.">Encantada.</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">¿Cómo estás?</div>
-            <select data-correct="Estoy bien.">
-                <option value="">-</option>
-                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="Estoy bien.">Estoy bien.</option>
-                <option value="Soy de Madrid.">Soy de Madrid.</option>
-                <option value="Encantada.">Encantada.</option>
-            </select>
-        </div>
-        <div class="match-row">
-            <div class="match-item">¿De dónde eres?</div>
-            <select data-correct="Soy de Madrid.">
-                <option value="">-</option>
-                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
-                <option value="¡Buenos días!">¡Buenos días!</option>
-                <option value="Estoy bien.">Estoy bien.</option>
-                <option value="Soy de Madrid.">Soy de Madrid.</option>
-                <option value="Encantada.">Encantada.</option>
-            </select>
-        </div>
-    </div>
-    <div class="btn-group">
-        <button class="btn-check" onclick="checkAnswers('ex4')">Comprobar</button>
-        <button class="btn-reset" onclick="resetAnswers('ex4')">Reiniciar</button>
-    </div>
-
-    <!-- EXERCISE 5: Dialogue Text -->
-    <h2 style="margin-top: 40px;">Traduce y lee el diálogo</h2>
-    <div class="audio-player">
-        <span>▶</span> 0:00 / 0:27 🔊
-    </div>
-    <div class="dialogue-box">
-        <p><strong>Manolo</strong> - ¡Hola!</p>
-        <p><strong>Leticia</strong> - ¡Buenos días!</p>
-        <p><strong>Manolo</strong> - ¿Cómo te llamas?</p>
-        <p><strong>Leticia</strong> - Me llamo Leticia. ¿Y tú?</p>
-        <p><strong>Manolo</strong> - Encantado. Me llamo Manolo.</p>
-        <p><strong>Leticia</strong> - ¿Qué tal, Manolo?</p>
-        <p><strong>Manolo</strong> - Bien, gracias. ¿Y tú, cómo estás?</p>
-        <p><strong>Leticia</strong> - También bien. ¡Gracias!</p>
-        <p><strong>Manolo</strong> - ¿De dónde eres?</p>
-        <p><strong>Leticia</strong> - Soy de Vigo y tú, ¿dónde vives? ¿Vives aquí?</p>
-        <p><strong>Manolo</strong> - Sí, vivo en Vigo también. Voy a la playa, ¿vamos juntos?</p>
-        <p><strong>Leticia</strong> - ¡Me encanta esta idea! ¡Vamos!</p>
+      </div>
     </div>
 
-    <!-- BONUS SECTION -->
-    <div class="bonus-section">
-        <h2>Práctica extra</h2>
-        
-        <!-- Familia -->
-        <div class="bonus-block" id="b-familia">
-            <h4>Familia</h4>
-            <div class="bonus-row">
-                El hermano de mi padre es mi...
-                <select data-correct="tío">
-                    <option value="">-</option>
-                    <option value="tío">tío</option>
-                    <option value="primo">primo</option>
-                    <option value="abuelo">abuelo</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                La hija de mi madre es mi...
-                <select data-correct="hermana">
-                    <option value="">-</option>
-                    <option value="tía">tía</option>
-                    <option value="hermana">hermana</option>
-                    <option value="madre">madre</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-familia')">Comprobar</button>
-        </div>
+  </div>
 
-        <!-- Preposiciones -->
-        <div class="bonus-block" id="b-prep">
-            <h4>Preposiciones</h4>
-            <div class="bonus-row">
-                El libro está ___ la mesa.
-                <select data-correct="en">
-                    <option value="">-</option>
-                    <option value="en">en</option>
-                    <option value="de">de</option>
-                    <option value="a">a</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                Voy ___ la escuela.
-                <select data-correct="a">
-                    <option value="">-</option>
-                    <option value="en">en</option>
-                    <option value="con">con</option>
-                    <option value="a">a</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-prep')">Comprobar</button>
-        </div>
-
-        <!-- Partes del cuerpo -->
-        <div class="bonus-block" id="b-cuerpo">
-            <h4>Partes del cuerpo</h4>
-            <div class="bonus-row">
-                Me duele la ___.
-                <select data-correct="cabeza">
-                    <option value="">-</option>
-                    <option value="mano">mano</option>
-                    <option value="cabeza">cabeza</option>
-                    <option value="pierna">pierna</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                Tengo dos ___.
-                <select data-correct="ojos">
-                    <option value="">-</option>
-                    <option value="orejas">orejas</option>
-                    <option value="brazos">brazos</option>
-                    <option value="ojos">ojos</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-cuerpo')">Comprobar</button>
-        </div>
-
-        <!-- Gustar -->
-        <div class="bonus-block" id="b-gustar">
-            <h4>Verbo Gustar</h4>
-            <div class="bonus-row">
-                A mí me ___ el chocolate.
-                <select data-correct="gusta">
-                    <option value="">-</option>
-                    <option value="gusta">gusta</option>
-                    <option value="gustan">gustan</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                A ellos les ___ los coches.
-                <select data-correct="gustan">
-                    <option value="">-</option>
-                    <option value="gusta">gusta</option>
-                    <option value="gustan">gustan</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-gustar')">Comprobar</button>
-        </div>
-
-        <!-- Muy / Mucho -->
-        <div class="bonus-block" id="b-muymucho">
-            <h4>Muy / Mucho</h4>
-            <div class="bonus-row">
-                Estoy ___ cansado.
-                <select data-correct="muy">
-                    <option value="">-</option>
-                    <option value="muy">muy</option>
-                    <option value="mucho">mucho</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                Tengo ___ trabajo.
-                <select data-correct="mucho">
-                    <option value="">-</option>
-                    <option value="muy">muy</option>
-                    <option value="mucho">mucho</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-muymucho')">Comprobar</button>
-        </div>
-
-        <!-- Números -->
-        <div class="bonus-block" id="b-numeros">
-            <h4>Números</h4>
-            <div class="bonus-row">
-                Cinco más cinco es ___.
-                <select data-correct="diez">
-                    <option value="">-</option>
-                    <option value="ocho">ocho</option>
-                    <option value="diez">diez</option>
-                    <option value="nueve">nueve</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                Tres más dos es ___.
-                <select data-correct="cinco">
-                    <option value="">-</option>
-                    <option value="cuatro">cuatro</option>
-                    <option value="seis">seis</option>
-                    <option value="cinco">cinco</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-numeros')">Comprobar</button>
-        </div>
-
-        <!-- Rutina -->
-        <div class="bonus-block" id="b-rutina">
-            <h4>Rutina diaria</h4>
-            <div class="bonus-row">
-                Me ___ a las 7 de la mañana.
-                <select data-correct="levanto">
-                    <option value="">-</option>
-                    <option value="duermo">duermo</option>
-                    <option value="levanto">levanto</option>
-                    <option value="como">como</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                ___ el desayuno en la cocina.
-                <select data-correct="Tomo">
-                    <option value="">-</option>
-                    <option value="Tomo">Tomo</option>
-                    <option value="Voy">Voy</option>
-                    <option value="Duermo">Duermo</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-rutina')">Comprobar</button>
-        </div>
-
-        <!-- Regulares -->
-        <div class="bonus-block" id="b-reg">
-            <h4>Verbos regulares (Presente de Indicativo)</h4>
-            <div class="bonus-row">
-                Yo ___ español.
-                <select data-correct="hablo">
-                    <option value="">-</option>
-                    <option value="hablo">hablo</option>
-                    <option value="hablas">hablas</option>
-                    <option value="habla">habla</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                Tú ___ pizza.
-                <select data-correct="comes">
-                    <option value="">-</option>
-                    <option value="como">como</option>
-                    <option value="comes">comes</option>
-                    <option value="come">come</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-reg')">Comprobar</button>
-        </div>
-
-        <!-- Irregulares -->
-        <div class="bonus-block" id="b-irreg">
-            <h4>Verbos irregulares (Presente de Indicativo)</h4>
-            <div class="bonus-row">
-                Yo ___ de Rusia.
-                <select data-correct="soy">
-                    <option value="">-</option>
-                    <option value="soy">soy</option>
-                    <option value="eres">eres</option>
-                    <option value="es">es</option>
-                </select>
-            </div>
-            <div class="bonus-row">
-                Ella ___ 20 años.
-                <select data-correct="tiene">
-                    <option value="">-</option>
-                    <option value="tengo">tengo</option>
-                    <option value="tienes">tienes</option>
-                    <option value="tiene">tiene</option>
-                </select>
-            </div>
-            <button class="btn-check" onclick="checkAnswers('b-irreg')">Comprobar</button>
-        </div>
-
-        <!-- Conversación -->
-        <div class="bonus-block">
-            <h4>Preguntas para conversar</h4>
-            <ol style="line-height: 1.8; background: #fdfdfd; padding: 20px 20px 20px 40px; border-radius: 8px; border: 1px solid #eee; font-size: 1.05em;">
-                <li>¿Cómo te llamas y de dónde eres?</li>
-                <li>¿Cuántos años tienes?</li>
-                <li>¿Qué te gusta hacer en tu tiempo libre?</li>
-                <li>¿Cómo es tu familia? ¿Tienes hermanos?</li>
-                <li>¿A qué hora te levantas normalmente?</li>
-                <li>¿Cuál es tu comida favorita?</li>
-            </ol>
-        </div>
-
+  <div class="footer">
+    <div class="ornament">
+      <span class="line"></span>
+      <span>✦</span>
+      <span class="line"></span>
     </div>
+    <p>— fin —</p>
+  </div>
+
 </div>
-
-<script>
-    function checkAnswers(sectionId) {
-        const section = document.getElementById(sectionId);
-        const selects = section.querySelectorAll('select');
-        
-        selects.forEach(select => {
-            const correctAnswer = select.getAttribute('data-correct');
-            if (select.value === correctAnswer) {
-                select.classList.add('correct');
-                select.classList.remove('incorrect');
-            } else if (select.value !== "") {
-                select.classList.add('incorrect');
-                select.classList.remove('correct');
-            } else {
-                select.classList.remove('correct', 'incorrect');
-            }
-        });
-    }
-
-    function resetAnswers(sectionId) {
-        const section = document.getElementById(sectionId);
-        const selects = section.querySelectorAll('select');
-        
-        selects.forEach(select => {
-            select.value = "";
-            select.classList.remove('correct', 'incorrect');
-        });
-    }
-</script>
 
 </body>
 </html>
