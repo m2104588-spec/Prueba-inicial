@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Español</title>
+    <style>
+        :root {
+            --primary-color: #7cb342;
+            --primary-hover: #689f38;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --border-color: #ddd;
+            --correct-color: #4caf50;
+            --incorrect-color: #f44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 1.1em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .instruction {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        /* Matching Exercises Layout */
+        .match-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 600px;
+        }
+
+        .match-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .match-item {
+            flex: 1;
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            font-size: 1em;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Images exercise */
+        .images-grid {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .image-card {
+            flex: 1;
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fake-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            border: 2px solid #b0bec5;
+        }
+
+        .image-card select {
+            width: 100%;
+        }
+
+        /* Buttons */
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-check {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-check:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background-color: #d5d5d5;
+        }
+
+        /* Dialogue */
+        .dialogue-box {
+            background-color: #fafafa;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .audio-player {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #dcedc8;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #333;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        /* Validation Colors */
+        .correct {
+            border-color: var(--correct-color) !important;
+            background-color: #e8f5e9;
+        }
+
+        .incorrect {
+            border-color: var(--incorrect-color) !important;
+            background-color: #ffebee;
+        }
+
+        /* Bonus Section */
+        .bonus-section {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 3px dashed var(--border-color);
+        }
+        
+        .bonus-block {
+            margin-bottom: 25px;
+        }
+        
+        .bonus-block h4 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .bonus-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            background: #fdfdfd;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+        }
+
+        .speech-bubble {
+            background: #f1f8e9;
+            border: 1px solid #c5e1a5;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="speech-bubble">
+        <strong>¡Hola, soy Jorge!</strong> ¿También estudias español? ¿Me ayudas con la traducción?
+    </div>
+
+    <!-- EXERCISE 1: Vocabulary -->
+    <h2>Ayuda a Jorge a entender las nuevas palabras</h2>
+    <div class="match-grid" id="ex1">
+        <div class="match-row">
+            <div class="match-item">corrida</div>
+            <select data-correct="бег от быков">
+                <option value="">-</option>
+                <option value="перерыв на обед">перерыв на обед</option>
+                <option value="бег от быков">бег от быков</option>
+                <option value="отец">отец</option>
+                <option value="друг">друг</option>
+                <option value="самец">самец</option>
+                <option value="шляпа">шляпа</option>
+                <option value="девушка">девушка</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">chica</div>
+            <select data-correct="девушка">
+                <option value="">-</option>
+                <option value="перерыв на обед">перерыв на обед</option>
+                <option value="бег от быков">бег от быков</option>
+                <option value="отец">отец</option>
+                <option value="друг">друг</option>
+                <option value="самец">самец</option>
+                <option value="шляпа">шляпа</option>
+                <option value="девушка">девушка</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">sombrero</div>
+            <select data-correct="шляпа">
+                <option value="">-</option>
+                <option value="перерыв на обед">перерыв на обед</option>
+                <option value="бег от быков">бег от быков</option>
+                <option value="отец">отец</option>
+                <option value="друг">друг</option>
+                <option value="самец">самец</option>
+                <option value="шляпа">шляпа</option>
+                <option value="девушка">девушка</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">amigo</div>
+            <select data-correct="друг">
+                <option value="">-</option>
+                <option value="перерыв на обед">перерыв на обед</option>
+                <option value="бег от быков">бег от быков</option>
+                <option value="отец">отец</option>
+                <option value="друг">друг</option>
+                <option value="самец">самец</option>
+                <option value="шляпа">шляпа</option>
+                <option value="девушка">девушка</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">siesta</div>
+            <select data-correct="перерыв на обед">
+                <option value="">-</option>
+                <option value="перерыв на обед">перерыв на обед</option>
+                <option value="бег от быков">бег от быков</option>
+                <option value="отец">отец</option>
+                <option value="друг">друг</option>
+                <option value="самец">самец</option>
+                <option value="шляпа">шляпа</option>
+                <option value="девушка">девушка</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">padre</div>
+            <select data-correct="отец">
+                <option value="">-</option>
+                <option value="перерыв на обед">перерыв на обед</option>
+                <option value="бег от быков">бег от быков</option>
+                <option value="отец">отец</option>
+                <option value="друг">друг</option>
+                <option value="самец">самец</option>
+                <option value="шляпа">шляпа</option>
+                <option value="девушка">девушка</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">macho</div>
+            <select data-correct="самец">
+                <option value="">-</option>
+                <option value="перерыв на обед">перерыв на обед</option>
+                <option value="бег от быков">бег от быков</option>
+                <option value="отец">отец</option>
+                <option value="друг">друг</option>
+                <option value="самец">самец</option>
+                <option value="шляпа">шляпа</option>
+                <option value="девушка">девушка</option>
+            </select>
+        </div>
+    </div>
+    <div class="btn-group">
+        <button class="btn-check" onclick="checkAnswers('ex1')">Comprobar</button>
+        <button class="btn-reset" onclick="resetAnswers('ex1')">Reiniciar</button>
+    </div>
+
+    <!-- EXERCISE 2: Images & Greetings -->
+    <h2>¿Cómo presentarse y despedirse?</h2>
+    <h3>Empareja las expresiones con las imágenes:</h3>
+    <div class="images-grid" id="ex2">
+        <div class="image-card">
+            <div class="fake-image">🌅</div>
+            <div style="font-weight:bold;">5:00-11:00</div>
+            <select data-correct="¡Buenos días!">
+                <option value="">-</option>
+                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
+                <option value="¡Adiós!">¡Adiós!</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="¡Buenas noches!">¡Buenas noches!</option>
+            </select>
+        </div>
+        <div class="image-card">
+            <div class="fake-image">☀️</div>
+            <div style="font-weight:bold;">11:01-18:00</div>
+            <select data-correct="¡Buenas tardes!">
+                <option value="">-</option>
+                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
+                <option value="¡Adiós!">¡Adiós!</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="¡Buenas noches!">¡Buenas noches!</option>
+            </select>
+        </div>
+        <div class="image-card">
+            <div class="fake-image">🌇</div>
+            <div style="font-weight:bold;">18:01-22:00</div>
+            <select data-correct="¡Buenas noches!">
+                <option value="">-</option>
+                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
+                <option value="¡Adiós!">¡Adiós!</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="¡Buenas noches!">¡Buenas noches!</option>
+            </select>
+        </div>
+        <div class="image-card">
+            <div class="fake-image">🚂🏃</div>
+            <div style="font-weight:bold;">Leaving</div>
+            <select data-correct="¡Adiós!">
+                <option value="">-</option>
+                <option value="¡Buenas tardes!">¡Buenas tardes!</option>
+                <option value="¡Adiós!">¡Adiós!</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="¡Buenas noches!">¡Buenas noches!</option>
+            </select>
+        </div>
+    </div>
+    <div class="btn-group">
+        <button class="btn-check" onclick="checkAnswers('ex2')">Comprobar</button>
+        <button class="btn-reset" onclick="resetAnswers('ex2')">Reiniciar</button>
+    </div>
+
+    <!-- EXERCISE 3: Phrases Translation -->
+    <h2 style="margin-top: 40px;">Lee las expresiones y adivina qué significan</h2>
+    <div class="match-grid" id="ex3">
+        <div class="match-row">
+            <div class="match-item">Soy de Madrid.</div>
+            <select data-correct="Я из Мадрида.">
+                <option value="">-</option>
+                <option value="Привет!">Привет!</option>
+                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
+                <option value="Я из Мадрида.">Я из Мадрида.</option>
+                <option value="Как твои дела?">Как твои дела?</option>
+                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">Encantado.</div>
+            <select data-correct="Приятно познакомиться.">
+                <option value="">-</option>
+                <option value="Привет!">Привет!</option>
+                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
+                <option value="Я из Мадрида.">Я из Мадрида.</option>
+                <option value="Как твои дела?">Как твои дела?</option>
+                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">Me llamo Enrique.</div>
+            <select data-correct="Меня зовут Энрике.">
+                <option value="">-</option>
+                <option value="Привет!">Привет!</option>
+                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
+                <option value="Я из Мадрида.">Я из Мадрида.</option>
+                <option value="Как твои дела?">Как твои дела?</option>
+                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">¡Hola!</div>
+            <select data-correct="Привет!">
+                <option value="">-</option>
+                <option value="Привет!">Привет!</option>
+                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
+                <option value="Я из Мадрида.">Я из Мадрида.</option>
+                <option value="Как твои дела?">Как твои дела?</option>
+                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">¿Cómo estás?</div>
+            <select data-correct="Как твои дела?">
+                <option value="">-</option>
+                <option value="Привет!">Привет!</option>
+                <option value="Меня зовут Энрике.">Меня зовут Энрике.</option>
+                <option value="Я из Мадрида.">Я из Мадрида.</option>
+                <option value="Как твои дела?">Как твои дела?</option>
+                <option value="Приятно познакомиться.">Приятно познакомиться.</option>
+            </select>
+        </div>
+    </div>
+    <div class="btn-group">
+        <button class="btn-check" onclick="checkAnswers('ex3')">Comprobar</button>
+        <button class="btn-reset" onclick="resetAnswers('ex3')">Reiniciar</button>
+    </div>
+
+    <!-- EXERCISE 4: Dialogue Match -->
+    <h3>Ahora, sabiendo el significado de las expresiones, empareja las réplicas:</h3>
+    <div class="match-grid" id="ex4">
+        <div class="match-row">
+            <div class="match-item">¡Hola!</div>
+            <select data-correct="¡Buenos días!">
+                <option value="">-</option>
+                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="Estoy bien.">Estoy bien.</option>
+                <option value="Soy de Madrid.">Soy de Madrid.</option>
+                <option value="Encantada.">Encantada.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">¿Cómo te llamas?</div>
+            <select data-correct="Me llamo Enrique.">
+                <option value="">-</option>
+                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="Estoy bien.">Estoy bien.</option>
+                <option value="Soy de Madrid.">Soy de Madrid.</option>
+                <option value="Encantada.">Encantada.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">Encantado.</div>
+            <select data-correct="Encantada.">
+                <option value="">-</option>
+                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="Estoy bien.">Estoy bien.</option>
+                <option value="Soy de Madrid.">Soy de Madrid.</option>
+                <option value="Encantada.">Encantada.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">¿Cómo estás?</div>
+            <select data-correct="Estoy bien.">
+                <option value="">-</option>
+                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="Estoy bien.">Estoy bien.</option>
+                <option value="Soy de Madrid.">Soy de Madrid.</option>
+                <option value="Encantada.">Encantada.</option>
+            </select>
+        </div>
+        <div class="match-row">
+            <div class="match-item">¿De dónde eres?</div>
+            <select data-correct="Soy de Madrid.">
+                <option value="">-</option>
+                <option value="Me llamo Enrique.">Me llamo Enrique.</option>
+                <option value="¡Buenos días!">¡Buenos días!</option>
+                <option value="Estoy bien.">Estoy bien.</option>
+                <option value="Soy de Madrid.">Soy de Madrid.</option>
+                <option value="Encantada.">Encantada.</option>
+            </select>
+        </div>
+    </div>
+    <div class="btn-group">
+        <button class="btn-check" onclick="checkAnswers('ex4')">Comprobar</button>
+        <button class="btn-reset" onclick="resetAnswers('ex4')">Reiniciar</button>
+    </div>
+
+    <!-- EXERCISE 5: Dialogue Text -->
+    <h2 style="margin-top: 40px;">Traduce y lee el diálogo</h2>
+    <div class="audio-player">
+        <span>▶</span> 0:00 / 0:27 🔊
+    </div>
+    <div class="dialogue-box">
+        <p><strong>Manolo</strong> - ¡Hola!</p>
+        <p><strong>Leticia</strong> - ¡Buenos días!</p>
+        <p><strong>Manolo</strong> - ¿Cómo te llamas?</p>
+        <p><strong>Leticia</strong> - Me llamo Leticia. ¿Y tú?</p>
+        <p><strong>Manolo</strong> - Encantado. Me llamo Manolo.</p>
+        <p><strong>Leticia</strong> - ¿Qué tal, Manolo?</p>
+        <p><strong>Manolo</strong> - Bien, gracias. ¿Y tú, cómo estás?</p>
+        <p><strong>Leticia</strong> - También bien. ¡Gracias!</p>
+        <p><strong>Manolo</strong> - ¿De dónde eres?</p>
+        <p><strong>Leticia</strong> - Soy de Vigo y tú, ¿dónde vives? ¿Vives aquí?</p>
+        <p><strong>Manolo</strong> - Sí, vivo en Vigo también. Voy a la playa, ¿vamos juntos?</p>
+        <p><strong>Leticia</strong> - ¡Me encanta esta idea! ¡Vamos!</p>
+    </div>
+
+    <!-- BONUS SECTION -->
+    <div class="bonus-section">
+        <h2>Práctica extra</h2>
+        
+        <!-- Familia -->
+        <div class="bonus-block" id="b-familia">
+            <h4>Familia</h4>
+            <div class="bonus-row">
+                El hermano de mi padre es mi...
+                <select data-correct="tío">
+                    <option value="">-</option>
+                    <option value="tío">tío</option>
+                    <option value="primo">primo</option>
+                    <option value="abuelo">abuelo</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                La hija de mi madre es mi...
+                <select data-correct="hermana">
+                    <option value="">-</option>
+                    <option value="tía">tía</option>
+                    <option value="hermana">hermana</option>
+                    <option value="madre">madre</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-familia')">Comprobar</button>
+        </div>
+
+        <!-- Preposiciones -->
+        <div class="bonus-block" id="b-prep">
+            <h4>Preposiciones</h4>
+            <div class="bonus-row">
+                El libro está ___ la mesa.
+                <select data-correct="en">
+                    <option value="">-</option>
+                    <option value="en">en</option>
+                    <option value="de">de</option>
+                    <option value="a">a</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                Voy ___ la escuela.
+                <select data-correct="a">
+                    <option value="">-</option>
+                    <option value="en">en</option>
+                    <option value="con">con</option>
+                    <option value="a">a</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-prep')">Comprobar</button>
+        </div>
+
+        <!-- Partes del cuerpo -->
+        <div class="bonus-block" id="b-cuerpo">
+            <h4>Partes del cuerpo</h4>
+            <div class="bonus-row">
+                Me duele la ___.
+                <select data-correct="cabeza">
+                    <option value="">-</option>
+                    <option value="mano">mano</option>
+                    <option value="cabeza">cabeza</option>
+                    <option value="pierna">pierna</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                Tengo dos ___.
+                <select data-correct="ojos">
+                    <option value="">-</option>
+                    <option value="orejas">orejas</option>
+                    <option value="brazos">brazos</option>
+                    <option value="ojos">ojos</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-cuerpo')">Comprobar</button>
+        </div>
+
+        <!-- Gustar -->
+        <div class="bonus-block" id="b-gustar">
+            <h4>Verbo Gustar</h4>
+            <div class="bonus-row">
+                A mí me ___ el chocolate.
+                <select data-correct="gusta">
+                    <option value="">-</option>
+                    <option value="gusta">gusta</option>
+                    <option value="gustan">gustan</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                A ellos les ___ los coches.
+                <select data-correct="gustan">
+                    <option value="">-</option>
+                    <option value="gusta">gusta</option>
+                    <option value="gustan">gustan</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-gustar')">Comprobar</button>
+        </div>
+
+        <!-- Muy / Mucho -->
+        <div class="bonus-block" id="b-muymucho">
+            <h4>Muy / Mucho</h4>
+            <div class="bonus-row">
+                Estoy ___ cansado.
+                <select data-correct="muy">
+                    <option value="">-</option>
+                    <option value="muy">muy</option>
+                    <option value="mucho">mucho</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                Tengo ___ trabajo.
+                <select data-correct="mucho">
+                    <option value="">-</option>
+                    <option value="muy">muy</option>
+                    <option value="mucho">mucho</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-muymucho')">Comprobar</button>
+        </div>
+
+        <!-- Números -->
+        <div class="bonus-block" id="b-numeros">
+            <h4>Números</h4>
+            <div class="bonus-row">
+                Cinco más cinco es ___.
+                <select data-correct="diez">
+                    <option value="">-</option>
+                    <option value="ocho">ocho</option>
+                    <option value="diez">diez</option>
+                    <option value="nueve">nueve</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                Tres más dos es ___.
+                <select data-correct="cinco">
+                    <option value="">-</option>
+                    <option value="cuatro">cuatro</option>
+                    <option value="seis">seis</option>
+                    <option value="cinco">cinco</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-numeros')">Comprobar</button>
+        </div>
+
+        <!-- Rutina -->
+        <div class="bonus-block" id="b-rutina">
+            <h4>Rutina diaria</h4>
+            <div class="bonus-row">
+                Me ___ a las 7 de la mañana.
+                <select data-correct="levanto">
+                    <option value="">-</option>
+                    <option value="duermo">duermo</option>
+                    <option value="levanto">levanto</option>
+                    <option value="como">como</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                ___ el desayuno en la cocina.
+                <select data-correct="Tomo">
+                    <option value="">-</option>
+                    <option value="Tomo">Tomo</option>
+                    <option value="Voy">Voy</option>
+                    <option value="Duermo">Duermo</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-rutina')">Comprobar</button>
+        </div>
+
+        <!-- Regulares -->
+        <div class="bonus-block" id="b-reg">
+            <h4>Verbos regulares (Presente de Indicativo)</h4>
+            <div class="bonus-row">
+                Yo ___ español.
+                <select data-correct="hablo">
+                    <option value="">-</option>
+                    <option value="hablo">hablo</option>
+                    <option value="hablas">hablas</option>
+                    <option value="habla">habla</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                Tú ___ pizza.
+                <select data-correct="comes">
+                    <option value="">-</option>
+                    <option value="como">como</option>
+                    <option value="comes">comes</option>
+                    <option value="come">come</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-reg')">Comprobar</button>
+        </div>
+
+        <!-- Irregulares -->
+        <div class="bonus-block" id="b-irreg">
+            <h4>Verbos irregulares (Presente de Indicativo)</h4>
+            <div class="bonus-row">
+                Yo ___ de Rusia.
+                <select data-correct="soy">
+                    <option value="">-</option>
+                    <option value="soy">soy</option>
+                    <option value="eres">eres</option>
+                    <option value="es">es</option>
+                </select>
+            </div>
+            <div class="bonus-row">
+                Ella ___ 20 años.
+                <select data-correct="tiene">
+                    <option value="">-</option>
+                    <option value="tengo">tengo</option>
+                    <option value="tienes">tienes</option>
+                    <option value="tiene">tiene</option>
+                </select>
+            </div>
+            <button class="btn-check" onclick="checkAnswers('b-irreg')">Comprobar</button>
+        </div>
+
+        <!-- Conversación -->
+        <div class="bonus-block">
+            <h4>Preguntas para conversar</h4>
+            <ol style="line-height: 1.8; background: #fdfdfd; padding: 20px 20px 20px 40px; border-radius: 8px; border: 1px solid #eee; font-size: 1.05em;">
+                <li>¿Cómo te llamas y de dónde eres?</li>
+                <li>¿Cuántos años tienes?</li>
+                <li>¿Qué te gusta hacer en tu tiempo libre?</li>
+                <li>¿Cómo es tu familia? ¿Tienes hermanos?</li>
+                <li>¿A qué hora te levantas normalmente?</li>
+                <li>¿Cuál es tu comida favorita?</li>
+            </ol>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function checkAnswers(sectionId) {
+        const section = document.getElementById(sectionId);
+        const selects = section.querySelectorAll('select');
+        
+        selects.forEach(select => {
+            const correctAnswer = select.getAttribute('data-correct');
+            if (select.value === correctAnswer) {
+                select.classList.add('correct');
+                select.classList.remove('incorrect');
+            } else if (select.value !== "") {
+                select.classList.add('incorrect');
+                select.classList.remove('correct');
+            } else {
+                select.classList.remove('correct', 'incorrect');
+            }
+        });
+    }
+
+    function resetAnswers(sectionId) {
+        const section = document.getElementById(sectionId);
+        const selects = section.querySelectorAll('select');
+        
+        selects.forEach(select => {
+            select.value = "";
+            select.classList.remove('correct', 'incorrect');
+        });
+    }
+</script>
+
+</body>
+</html>
