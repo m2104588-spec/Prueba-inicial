@@ -8,10 +8,10 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
         :root {
-            --primary-color: #C0392B; /* Rojo español */
+            --primary-color: #C0392B;
             --primary-hover: #962D22;
-            --secondary-color: #E67E22; /* Naranja / Terracota */
-            --bg-color: #FDF6E3; /* Crema cálido */
+            --secondary-color: #E67E22;
+            --bg-color: #FDF6E3;
             --text-color: #2C3E50;
             --card-bg: #FFFFFF;
             --border-color: #E0D4C8;
@@ -60,7 +60,6 @@
             font-weight: 600;
         }
 
-        /* Matching Exercises Layout */
         .match-grid {
             display: flex;
             flex-direction: column;
@@ -110,7 +109,6 @@
             box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
         }
 
-        /* Images exercise */
         .images-grid {
             display: flex;
             gap: 20px;
@@ -142,7 +140,6 @@
             font-size: 0.9em;
         }
 
-        /* Buttons */
         .btn-group {
             margin-top: 25px;
             display: flex;
@@ -181,7 +178,6 @@
             background-color: #D5D8DC;
         }
 
-        /* Dialogue */
         .dialogue-box {
             background-color: #FCFAF5;
             border-left: 5px solid var(--secondary-color);
@@ -220,7 +216,6 @@
             padding: 0;
         }
 
-        /* Validation Colors */
         .correct {
             border-color: var(--correct-color) !important;
             background-color: #E8F8F5 !important;
@@ -231,7 +226,6 @@
             background-color: #FDEDEC !important;
         }
 
-        /* Bonus Section */
         .bonus-section {
             margin-top: 60px;
             padding-top: 30px;
@@ -312,8 +306,7 @@
 
 <div class="container">
     <div class="speech-bubble">
-        <!-- Картинка Хорхе -->
-       assests:img/inicio.png
+        <img src="assets/img/inicio.png" alt="Jorge" style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 3px solid #fff; flex-shrink: 0;">
         <div>
             <strong>¡Hola, soy Jorge!</strong> ¿También estudias español? ¿Me ayudas con la traducción?
         </div>
@@ -424,8 +417,7 @@
     <h3>Empareja las expresiones con las imágenes:</h3>
     <div class="images-grid" id="ex2">
         <div class="image-card">
-            <!-- 1. Утро -->
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE5PfKDR3JmPIopElyIzOki8guxsmGfBnlN9qDyU7DTjkhM-5Mqp9XoWc&s=10" alt="Mañana" class="real-image">
+            <img src="assets/img/mañana.png" alt="Mañana" class="real-image">
             <div style="font-weight:bold;">5:00-11:00</div>
             <select data-correct="¡Buenos días!">
                 <option value="">-</option>
@@ -436,8 +428,7 @@
             </select>
         </div>
         <div class="image-card">
-            <!-- 2. День -->
-            <img src="https://img.magnific.com/free-photo/beautiful-sunset-lake-with-greenery-coast-amazing-cloudy-sky_181624-3746.jpg" alt="Día" class="real-image">
+            <img src="assets/img/día.png" alt="Día" class="real-image">
             <div style="font-weight:bold;">11:01-18:00</div>
             <select data-correct="¡Buenas tardes!">
                 <option value="">-</option>
@@ -448,8 +439,7 @@
             </select>
         </div>
         <div class="image-card">
-            <!-- 3. Вечер -->
-            <img src="https://thumbs.dreamstime.com/b/%D0%B0%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F-%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD%D0%B0-%D0%BF%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B0-%D1%80%D1%8E%D0%BA%D0%B7%D0%B0%D0%BA%D0%B0-%D0%B4%D0%B5%D1%80%D0%B6%D0%B0-%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%D1%83%D1%8E-%D0%BC%D0%B5%D1%81%D1%82%D0%BD%D1%83%D1%8E-97630324.jpg" alt="Noche" class="real-image">
+            <img src="assets/img/tarde.png" alt="Tarde" class="real-image">
             <div style="font-weight:bold;">18:01-22:00</div>
             <select data-correct="¡Buenas noches!">
                 <option value="">-</option>
@@ -460,8 +450,7 @@
             </select>
         </div>
         <div class="image-card">
-            <!-- 4. Поезд / Прощание -->
-            <img src="https://masterpiecer-images.s3.yandex.net/5f97612c96ad4fd:upscaled" alt="Tren" class="real-image">
+            <img src="assets/img/adiós.png" alt="Adiós" class="real-image">
             <div style="font-weight:bold;">Despedida</div>
             <select data-correct="¡Adiós!">
                 <option value="">-</option>
@@ -630,7 +619,6 @@
     <div class="bonus-section">
         <h2>Práctica extra</h2>
         
-        <!-- Familia -->
         <div class="bonus-block" id="b-familia">
             <h4>Familia</h4>
             <div class="bonus-row">
@@ -654,7 +642,6 @@
             <button class="btn-check" onclick="checkAnswers('b-familia')">Comprobar</button>
         </div>
 
-        <!-- Preposiciones -->
         <div class="bonus-block" id="b-prep">
             <h4>Preposiciones</h4>
             <div class="bonus-row">
@@ -678,7 +665,6 @@
             <button class="btn-check" onclick="checkAnswers('b-prep')">Comprobar</button>
         </div>
 
-        <!-- Partes del cuerpo -->
         <div class="bonus-block" id="b-cuerpo">
             <h4>Partes del cuerpo</h4>
             <div class="bonus-row">
@@ -702,7 +688,6 @@
             <button class="btn-check" onclick="checkAnswers('b-cuerpo')">Comprobar</button>
         </div>
 
-        <!-- Gustar -->
         <div class="bonus-block" id="b-gustar">
             <h4>Verbo Gustar</h4>
             <div class="bonus-row">
@@ -724,7 +709,6 @@
             <button class="btn-check" onclick="checkAnswers('b-gustar')">Comprobar</button>
         </div>
 
-        <!-- Muy / Mucho -->
         <div class="bonus-block" id="b-muymucho">
             <h4>Muy / Mucho</h4>
             <div class="bonus-row">
@@ -746,7 +730,6 @@
             <button class="btn-check" onclick="checkAnswers('b-muymucho')">Comprobar</button>
         </div>
 
-        <!-- Números -->
         <div class="bonus-block" id="b-numeros">
             <h4>Números</h4>
             <div class="bonus-row">
@@ -770,7 +753,6 @@
             <button class="btn-check" onclick="checkAnswers('b-numeros')">Comprobar</button>
         </div>
 
-        <!-- Rutina -->
         <div class="bonus-block" id="b-rutina">
             <h4>Rutina diaria</h4>
             <div class="bonus-row">
@@ -794,7 +776,6 @@
             <button class="btn-check" onclick="checkAnswers('b-rutina')">Comprobar</button>
         </div>
 
-        <!-- Regulares -->
         <div class="bonus-block" id="b-reg">
             <h4>Verbos regulares (Presente de Indicativo)</h4>
             <div class="bonus-row">
@@ -818,7 +799,6 @@
             <button class="btn-check" onclick="checkAnswers('b-reg')">Comprobar</button>
         </div>
 
-        <!-- Irregulares -->
         <div class="bonus-block" id="b-irreg">
             <h4>Verbos irregulares (Presente de Indicativo)</h4>
             <div class="bonus-row">
@@ -842,7 +822,6 @@
             <button class="btn-check" onclick="checkAnswers('b-irreg')">Comprobar</button>
         </div>
 
-        <!-- Conversación -->
         <div class="bonus-block">
             <h4>Preguntas para conversar</h4>
             <ol class="conversation-list">
