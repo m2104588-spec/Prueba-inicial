@@ -281,6 +281,9 @@
             color: #4A3B32;
             position: relative;
             box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
         
         .speech-bubble::after {
@@ -309,17 +312,18 @@
 
 <div class="container">
     <div class="speech-bubble">
-        <strong>¡Hola, soy Jorge!</strong> ¿También estudias español? ¿Me ayudas con la traducción?
+        <!-- Картинка Хорхе -->
+        <img src="https://masterpiecer-images.s3.yandex.net/5f97612c96ad4fd:upscaled" alt="Jorge" style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 3px solid #fff; flex-shrink: 0;">
+        <div>
+            <strong>¡Hola, soy Jorge!</strong> ¿También estudias español? ¿Me ayudas con la traducción?
+        </div>
     </div>
 
     <!-- EXERCISE 1: Vocabulary -->
     <h2>Ayuda a Jorge a entender las nuevas palabras</h2>
     <div class="match-grid" id="ex1">
         <div class="match-row">
-            <div class="match-item">
-                <img src="https://images.unsplash.com/photo-1533230635445-4b9069e26215?auto=format&fit=crop&w=100&q=80" alt="corrida" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; display: block;">
-                corrida
-            </div>
+            <div class="match-item">corrida</div>
             <select data-correct="бег от быков">
                 <option value="">-</option>
                 <option value="перерыв на обед">перерыв на обед</option>
@@ -332,10 +336,7 @@
             </select>
         </div>
         <div class="match-row">
-            <div class="match-item">
-                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="chica" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; display: block;">
-                chica
-            </div>
+            <div class="match-item">chica</div>
             <select data-correct="девушка">
                 <option value="">-</option>
                 <option value="перерыв на обед">перерыв на обед</option>
@@ -348,10 +349,7 @@
             </select>
         </div>
         <div class="match-row">
-            <div class="match-item">
-                <img src="https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?auto=format&fit=crop&w=100&q=80" alt="sombrero" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; display: block;">
-                sombrero
-            </div>
+            <div class="match-item">sombrero</div>
             <select data-correct="шляпа">
                 <option value="">-</option>
                 <option value="перерыв на обед">перерыв на обед</option>
@@ -364,10 +362,7 @@
             </select>
         </div>
         <div class="match-row">
-            <div class="match-item">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=100&q=80" alt="amigo" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; display: block;">
-                amigo
-            </div>
+            <div class="match-item">amigo</div>
             <select data-correct="друг">
                 <option value="">-</option>
                 <option value="перерыв на обед">перерыв на обед</option>
@@ -380,10 +375,7 @@
             </select>
         </div>
         <div class="match-row">
-            <div class="match-item">
-                <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=100&q=80" alt="siesta" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; display: block;">
-                siesta
-            </div>
+            <div class="match-item">siesta</div>
             <select data-correct="перерыв на обед">
                 <option value="">-</option>
                 <option value="перерыв на обед">перерыв на обед</option>
@@ -396,10 +388,7 @@
             </select>
         </div>
         <div class="match-row">
-            <div class="match-item">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="padre" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; display: block;">
-                padre
-            </div>
+            <div class="match-item">padre</div>
             <select data-correct="отец">
                 <option value="">-</option>
                 <option value="перерыв на обед">перерыв на обед</option>
@@ -412,10 +401,7 @@
             </select>
         </div>
         <div class="match-row">
-            <div class="match-item">
-                <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=100&q=80" alt="macho" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; display: block;">
-                macho
-            </div>
+            <div class="match-item">macho</div>
             <select data-correct="самец">
                 <option value="">-</option>
                 <option value="перерыв на обед">перерыв на обед</option>
@@ -438,8 +424,8 @@
     <h3>Empareja las expresiones con las imágenes:</h3>
     <div class="images-grid" id="ex2">
         <div class="image-card">
-            <!-- Imagen de amanecer / mañana -->
-            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=300&q=80" alt="Amanecer" class="real-image">
+            <!-- 1. Утро -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE5PfKDR3JmPIopElyIzOki8guxsmGfBnlN9qDyU7DTjkhM-5Mqp9XoWc&s=10" alt="Mañana" class="real-image">
             <div style="font-weight:bold;">5:00-11:00</div>
             <select data-correct="¡Buenos días!">
                 <option value="">-</option>
@@ -450,8 +436,8 @@
             </select>
         </div>
         <div class="image-card">
-            <!-- Imagen de día soleado / tarde -->
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=300&q=80" alt="Día soleado" class="real-image">
+            <!-- 2. День -->
+            <img src="https://img.magnific.com/free-photo/beautiful-sunset-lake-with-greenery-coast-amazing-cloudy-sky_181624-3746.jpg" alt="Día" class="real-image">
             <div style="font-weight:bold;">11:01-18:00</div>
             <select data-correct="¡Buenas tardes!">
                 <option value="">-</option>
@@ -462,8 +448,8 @@
             </select>
         </div>
         <div class="image-card">
-            <!-- Imagen de noche / atardecer -->
-            <img src="https://images.unsplash.com/photo-1507400492013-162706c8c05e?auto=format&fit=crop&w=300&q=80" alt="Noche" class="real-image">
+            <!-- 3. Вечер -->
+            <img src="https://thumbs.dreamstime.com/b/%D0%B0%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F-%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD%D0%B0-%D0%BF%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B0-%D1%80%D1%8E%D0%BA%D0%B7%D0%B0%D0%BA%D0%B0-%D0%B4%D0%B5%D1%80%D0%B6%D0%B0-%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%D1%83%D1%8E-%D0%BC%D0%B5%D1%81%D1%82%D0%BD%D1%83%D1%8E-97630324.jpg" alt="Noche" class="real-image">
             <div style="font-weight:bold;">18:01-22:00</div>
             <select data-correct="¡Buenas noches!">
                 <option value="">-</option>
@@ -474,8 +460,8 @@
             </select>
         </div>
         <div class="image-card">
-            <!-- Imagen de tren / despedida -->
-            <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=300&q=80" alt="Tren" class="real-image">
+            <!-- 4. Поезд / Прощание -->
+            <img src="https://masterpiecer-images.s3.yandex.net/5f97612c96ad4fd:upscaled" alt="Tren" class="real-image">
             <div style="font-weight:bold;">Despedida</div>
             <select data-correct="¡Adiós!">
                 <option value="">-</option>
